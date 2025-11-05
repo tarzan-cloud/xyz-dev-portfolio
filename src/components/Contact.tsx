@@ -98,9 +98,15 @@ const Contact = () => {
                     <Mail className="w-5 h-5 mr-2" />
                     Send Message
                   </Button>
-                  <Button size="lg" variant="outline">
-                    <Download className="w-5 h-5 mr-2" />
-                    Download Resume
+                  <Button 
+                    size="lg" 
+                    variant="outline"
+                    asChild
+                  >
+                    <a href="/resume.pdf" download="XYZ_Resume_IT_Engineer_FullStack_Developer.pdf">
+                      <Download className="w-5 h-5 mr-2" />
+                      Download Resume
+                    </a>
                   </Button>
                   <Button size="lg" variant="secondary">
                     <ExternalLink className="w-5 h-5 mr-2" />
