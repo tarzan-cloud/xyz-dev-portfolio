@@ -11,8 +11,17 @@ export const articles: Article[] = [
     title: "Building Resilient REST APIs",
     date: "2025-11-10",
     content: [
-      "Design patterns and practices to make REST services robust under load.",
-      "Covers retries, circuit breakers, timeouts and observability best practices."
+      `Resilient REST APIs are a crucial part of modern distributed systems. In production, services face
+      transient failures, network issues, and variable load — and your API must keep serving users while
+      degrading gracefully. The first step is designing clear contracts and ensuring operations are idempotent
+      where practical so retries do not cause duplicate side effects.`,
+
+      `Use timeouts on all outgoing calls and prefer short, well-defined deadlines. Implement retries with
+      exponential backoff for transient errors but guard against retry storms with jitter. Circuit breakers
+      protect downstream systems by failing fast when a service is unhealthy, and bulkheading isolates
+      failures to reduce blast radius. Combine these patterns with robust observability (metrics, logs,
+      traces) to detect and diagnose issues quickly. Finally, perform regular chaos testing and load testing
+      to validate your resilience strategy under realistic conditions.`
     ]
   },
   {
@@ -20,8 +29,17 @@ export const articles: Article[] = [
     title: "Spring Boot Production Deployments",
     date: "2025-10-22",
     content: [
-      "Practical checklist for deploying Spring Boot apps to cloud environments.",
-      "Configuration, health checks, logging and metrics are highlighted." 
+      `Deploying Spring Boot applications to production requires attention to packaging, configuration,
+      observability and operational concerns. Start by externalizing configuration (use environment variables
+      or a config service) so the same artifact can be deployed across environments. Containerize the app
+      with a minimal base image and ensure the JVM is tuned for container environments (set heap and CPU
+      limits explicitly).`,
+
+      `Add liveness and readiness probes so orchestrators like Kubernetes can manage restarts without
+      disrupting traffic. Expose health endpoints and include important subsystems (DB, caches, message queues)
+      in the checks. Instrument the app with metrics and structured logs (JSON) and forward them to a central
+      system for analysis. Finally, create a deployment runbook describing rollback steps, feature flag
+      usage, and how to perform database migrations safely.`
     ]
   },
   {
@@ -29,8 +47,15 @@ export const articles: Article[] = [
     title: "Migrating from Monolith to Microservices",
     date: "2025-09-30",
     content: [
-      "An incremental approach to split large applications with minimal disruption.",
-      "Focus on domain boundaries and data migration strategies." 
+      `Moving from a monolith to a microservices architecture is best done incrementally. Begin by identifying
+      clear domain boundaries and the most valuable candidate components to extract first — usually those with
+      clear separation of concerns or independent scaling needs. Implement a strangler pattern where new
+      functionality is developed as services while the monolith remains the system of record during transition.`,
+
+      `Design a migration plan for data ownership: avoid creating distributed transactions; instead, model
+      eventual consistency and use events for synchronization when appropriate. Invest in API gateways,
+      observability and distributed tracing early to make debugging across services tractable. Finally, keep
+      rollback paths and ensure teams have a shared understanding of SLAs and operational responsibilities.`
     ]
   },
   {
@@ -38,8 +63,15 @@ export const articles: Article[] = [
     title: "React Performance Optimizations",
     date: "2025-09-05",
     content: [
-      "Techniques for improving rendering performance and perceived speed.",
-      "Use memoization, code-splitting, and smart state design." 
+      `Improving React performance requires focusing on both real and perceived performance. First, avoid
+      unnecessary re-renders by designing component boundaries carefully and using memoization where it helps
+      (React.memo, useMemo, useCallback). Keep state local when possible and lift it only when required to avoid
+      broad re-render cascades.`,
+
+      `Adopt code-splitting and lazy-loading for large routes and components to reduce initial bundle size. Use
+      image optimization techniques (responsive sizes, modern formats) and prioritise critical rendering paths.
+      Measure with Lighthouse and React DevTools Profiler to find actual bottlenecks rather than guessing, and
+      iterate by removing or deferring expensive computations from render paths.`
     ]
   },
   {
