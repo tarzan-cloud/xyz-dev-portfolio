@@ -1,0 +1,50 @@
+{
+  "admin": {
+    "passwordHash": "$2b$10$qOK/DGrQ8o9t5UAJn1eP4ubYdZN5fXtXWA.faXr81vTA1uNPnNZCy"
+  },
+  "keys": [
+    {
+      "key": "5cacdd62-5e9e-4ff3-a1f1-d85280aa7c3a",
+      "name": "test-key",
+      "permissions": {
+        "view": true,
+        "edit": true
+      },
+      "createdAt": "2025-11-19T16:22:56.729Z"
+    }
+  ],
+  "content": {
+    "contact": {
+      "phone": "+977-3131313",
+      "email": "xyz@gmail.com",
+      "location": "Tokyo, Japan",
+      "linkedin": "LinkedIn Profile"
+    },
+    "heroContacts": {
+      "phone": "+977-3131313",
+      "email": "xyz@gmail.com",
+      "location": "Tokyo, Japan"
+    },
+    "experiences": [
+      {
+        "company": "Company (hidden)",
+        "location": "Location (hidden)",
+        "position": "Position (hidden)",
+        "period": "Period (hidden)",
+        "responsibilities": [
+          "Details hidden until authorized"
+        ],
+        "current": false
+      }
+    ],
+    "education": [
+      {
+        "degree": "Degree (hidden)",
+        "institution": "Institution (hidden)",
+        "location": "Location (hidden)",
+        "period": "Period (hidden)",
+        "type": "degree"
+      }
+    ]
+  }
+}

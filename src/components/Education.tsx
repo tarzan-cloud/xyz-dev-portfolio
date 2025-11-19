@@ -1,24 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Award, Calendar, MapPin } from "lucide-react";
+import secureContent from "@/lib/secureContent";
+import UnlockButton from "@/components/UnlockButton";
+import { useEffect, useState } from "react";
 
 const Education = () => {
-  const education = [
-    {
-      degree: "Bachelor of Computer Applications (BCA)",
-      institution: "Indira Gandhi National Open University (IGNOU)",
-      location: "New Delhi, India",
-      period: "July 2013 – June 2019",
-      type: "degree"
-    },
-    {
-      degree: "Higher Secondary School (+2)",
-      institution: "CBSE Board, Govt. HSS",
-      location: "West Siang, Arunachal Pradesh, India",
-      period: "July 2001 – June 2003",
-      type: "school"
-    }
-  ];
+  const [authorized, setAuthorized] = useState<boolean>(secureContent.isAuthorized("view"));
+  const [education, setEducation] = useState<any[]>(
+    authorized ? secureContent.getSection("education") : secureContent.getPublicPlaceholder("education")
+  );
 
   const certifications = [
     {
@@ -38,6 +29,17 @@ const Education = () => {
     }
   ];
 
+  useEffect(() => {
+    const update = () => {
+      const isAuth = secureContent.isAuthorized("view");
+      setAuthorized(isAuth);
+      setEducation(isAuth ? secureContent.getSection("education") : secureContent.getPublicPlaceholder("education"));
+    };
+    update();
+    window.addEventListener("secureAuthChanged", update);
+    return () => window.removeEventListener("secureAuthChanged", update);
+  }, []);
+
   return (
     <section className="py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,10 +53,13 @@ const Education = () => {
         <div className="max-w-4xl mx-auto">
           {/* Education Section */}
           <div className="mb-12">
-            <h3 className="text-2xl font-semibold text-foreground mb-6 flex items-center gap-3">
-              <GraduationCap className="w-6 h-6 text-primary" />
-              Education
-            </h3>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-semibold text-foreground flex items-center gap-3">
+                <GraduationCap className="w-6 h-6 text-primary" />
+                Education
+              </h3>
+              {!authorized && <UnlockButton onAuthorized={() => setAuthorized(true)} />}
+            </div>
             <div className="space-y-6">
               {education.map((edu, index) => (
                 <Card key={index} className="border-l-4 border-l-primary hover:shadow-lg transition-shadow duration-300">

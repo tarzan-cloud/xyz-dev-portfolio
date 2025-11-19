@@ -1,34 +1,28 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, ExternalLink, Download, Calendar } from "lucide-react";
+import secureContent from "@/lib/secureContent";
+import UnlockButton from "@/components/UnlockButton";
+import { useEffect, useState } from "react";
 
 const Contact = () => {
-  const contactInfo = [
-    {
-      icon: <Phone className="w-6 h-6 text-accent" />,
-      label: "Phone",
-      value: "+977-3131313",
-      href: "tel:+9773131313"
-    },
-    {
-      icon: <Mail className="w-6 h-6 text-accent" />,
-      label: "Email",
-      value: "xyz@gmail.com",
-      href: "mailto:xyz@gmail.com"
-    },
-    {
-      icon: <MapPin className="w-6 h-6 text-accent" />,
-      label: "Location",
-      value: "Kathmandu, Nepal",
-      href: null
-    },
-    {
-      icon: <ExternalLink className="w-6 h-6 text-accent" />,
-      label: "LinkedIn",
-      value: "LinkedIn Profile",
-      href: "#"
-    }
-  ];
+  const [authorized, setAuthorized] = useState<boolean>(secureContent.isAuthorized("view"));
+  const [canDownload, setCanDownload] = useState<boolean>(secureContent.isAuthorized("download"));
+  const [contactInfo, setContactInfo] = useState<any>(
+    authorized ? secureContent.getSection("contact") : secureContent.getPublicPlaceholder("contact")
+  );
+
+  useEffect(() => {
+    const update = () => {
+      const isAuth = secureContent.isAuthorized("view");
+      setAuthorized(isAuth);
+      setContactInfo(isAuth ? secureContent.getSection("contact") : secureContent.getPublicPlaceholder("contact"));
+      setCanDownload(secureContent.isAuthorized("download"));
+    };
+    update();
+    window.addEventListener("secureAuthChanged", update);
+    return () => window.removeEventListener("secureAuthChanged", update);
+  }, []);
 
   return (
     <section className="py-20 bg-gradient-to-b from-secondary to-primary/5">
@@ -60,7 +54,32 @@ const Contact = () => {
           
           {/* Contact Information Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {contactInfo.map((info, index) => (
+            {[
+              {
+                icon: <Phone className="w-6 h-6 text-accent" />,
+                label: "Phone",
+                value: contactInfo.phone,
+                href: contactInfo.phone ? `tel:${contactInfo.phone.replace(/[^0-9+]/g,"")}` : null
+              },
+              {
+                icon: <Mail className="w-6 h-6 text-accent" />,
+                label: "Email",
+                value: contactInfo.email,
+                href: contactInfo.email ? `mailto:${contactInfo.email}` : null
+              },
+              {
+                icon: <MapPin className="w-6 h-6 text-accent" />,
+                label: "Location",
+                value: contactInfo.location,
+                href: null
+              },
+              {
+                icon: <ExternalLink className="w-6 h-6 text-accent" />,
+                label: "LinkedIn",
+                value: contactInfo.linkedin,
+                href: contactInfo.linkedin || "#"
+              }
+            ].map((info, index) => (
               <Card key={index} className="text-center hover:shadow-lg transition-all duration-300 border-0 group">
                 <CardHeader>
                   <div className="flex justify-center mb-3">
@@ -94,24 +113,34 @@ const Contact = () => {
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-6">Ready to Connect?</h3>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button size="lg" className="bg-primary hover:bg-primary-hover">
-                    <Mail className="w-5 h-5 mr-2" />
-                    Send Message
-                  </Button>
-                  <Button 
-                    size="lg" 
-                    variant="outline"
-                    asChild
-                  >
-                    <a href="/resume.pdf" download="XYZ_Resume_IT_Engineer_FullStack_Developer.pdf">
-                      <Download className="w-5 h-5 mr-2" />
-                      Download Resume
-                    </a>
-                  </Button>
-                  <Button size="lg" variant="secondary">
-                    <ExternalLink className="w-5 h-5 mr-2" />
-                    View LinkedIn
-                  </Button>
+                    <Button size="lg" className="bg-primary hover:bg-primary-hover">
+                      <Mail className="w-5 h-5 mr-2" />
+                      Send Message
+                    </Button>
+                    {canDownload ? (
+                      <Button 
+                        size="lg" 
+                        variant="outline"
+                        asChild
+                      >
+                        <a href="/resume.pdf" download="XYZ_Resume_IT_Engineer_FullStack_Developer.pdf">
+                          <Download className="w-5 h-5 mr-2" />
+                          Download Resume
+                        </a>
+                      </Button>
+                    ) : (
+                      <div className="flex items-center gap-3">
+                        <Button size="lg" variant="outline" disabled>
+                          <Download className="w-5 h-5 mr-2" />
+                          Download Resume
+                        </Button>
+                        {!authorized && <UnlockButton onAuthorized={() => {}} permission="download" />}
+                      </div>
+                    )}
+                    <Button size="lg" variant="secondary">
+                      <ExternalLink className="w-5 h-5 mr-2" />
+                      View LinkedIn
+                    </Button>
                 </div>
               </CardContent>
             </Card>

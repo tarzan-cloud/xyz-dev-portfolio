@@ -1,8 +1,26 @@
 import { Button } from "@/components/ui/button";
 import { Mail, MapPin, Phone, ExternalLink } from "lucide-react";
 import heroImage from "@/assets/hero-bg.jpg";
+import secureContent from "@/lib/secureContent";
+import UnlockButton from "@/components/UnlockButton";
+import { useEffect, useState } from "react";
 
 const Hero = () => {
+  const [authorized, setAuthorized] = useState<boolean>(secureContent.isAuthorized("view"));
+  const [contacts, setContacts] = useState<any>(
+    authorized ? secureContent.getSection("heroContacts") : secureContent.getPublicPlaceholder("heroContacts")
+  );
+
+  useEffect(() => {
+    const update = () => {
+      const isAuth = secureContent.isAuthorized("view");
+      setAuthorized(isAuth);
+      setContacts(isAuth ? secureContent.getSection("heroContacts") : secureContent.getPublicPlaceholder("heroContacts"));
+    };
+    update();
+    window.addEventListener("secureAuthChanged", update);
+    return () => window.removeEventListener("secureAuthChanged", update);
+  }, []);
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -25,19 +43,20 @@ const Hero = () => {
             15+ years of expertise in software development, project management, and IT operations
           </p>
           
-          <div className="flex flex-wrap justify-center gap-4 text-sm sm:text-base text-primary-foreground/80">
+          <div className="flex flex-wrap justify-center gap-4 text-sm sm:text-base text-primary-foreground/80 items-center">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4" />
-              <span>Kathmandu, Nepal</span>
+              <span>{contacts.location}</span>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4" />
-              <span>+977-3131313</span>
+              <span>{contacts.phone}</span>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="w-4 h-4" />
-              <span>xyz@gmail.com</span>
+              <span>{contacts.email}</span>
             </div>
+            {!authorized && <div className="ml-2"><UnlockButton onAuthorized={() => setAuthorized(true)} /></div>}
           </div>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
